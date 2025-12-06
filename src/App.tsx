@@ -1,24 +1,19 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import Counter from './components/Counter';
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="App" style={{ margin: '20px' }}>
+      <h1>TypeScript カウンターアプリ</h1>
+      
+      {/* 正常な呼び出し */}
+      <Counter title="カウンター A" initialValue={0} />
+      
+      <hr style={{ margin: '20px 0' }} />
+
+      {/* initialValueを省略しても、Counter側でデフォルト値(=0)を設定しているのでOK */}
+      <Counter title="カウンター B (初期値なし)" />
     </div>
   );
 }
